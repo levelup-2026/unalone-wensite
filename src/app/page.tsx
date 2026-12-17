@@ -1,69 +1,121 @@
+﻿import { MediaStrip } from "@/components/sections/media-strip";
 import Image from "next/image";
+import Link from "next/link";
+import { ImageCarousel } from "@/components/sections/image-carousel";
+import { WellnessFaq } from "@/components/sections/wellness-faq";
+import { Icon } from "@/components/ui/icon";
+import styles from "./home.module.css";
+
+const audit = "https://unalonehealth.com/call";
+const pillars = [
+  ["Holistic Mental Wellness", "Mind, emotions and body-focused approach"],
+  ["Personalised Mental Rewiring", "A blueprint tailored to your needs"],
+  ["Continuous Coach Support", "Guidance and accountability throughout your journey"],
+];
+const impact = [
+  ["1,000+", "gain better control over overthinking and emotional patterns."],
+  ["850+", "develop greater emotional awareness and resilience."],
+  ["650+", "build healthier relationships and meaningful connections."],
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className={styles.hero}>
+        <div className={styles.split}>
+          <div>
+            <h1>Transform Your Mental Well-Being and Take Back Control of Your Life.</h1>
+            <p className={styles.lead}>A Holistic Approach to Better Mental Well-Being.</p>
+            <p>Unalone assists people navigate mental health challenges by addressing deeper emotional and behavioural patterns through a personalised and holistic approach to mental well-being.</p>
+            <div className={styles.actions}>
+              <a className="button" href={audit}>Book Your 60-Minute Deep Mind Audit Call</a>
+              <Link className="button button-secondary" href="/approach">Understand Our Process</Link>
+            </div>
+          </div>
+          <Image className={styles.heroPhoto} src="/unalone-hero.jpg" alt="Unalone coach working at a laptop" width={1080} height={1920} sizes="(max-width: 900px) 100vw, 460px" loading="eager" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section>
+        <div className={styles.split}>
+          <div>
+            <p className={styles.lead}>Featured on <strong>Forbes and Josh Talks</strong>, and honoured by the <strong>Government of India</strong>, Unalone brings a holistic approach to mental well-being.</p>
+            <p>Our <strong>Mental Rewiring Blueprint™</strong>, shaped by the experiences of over 2,500+ people, helps address overthinking, panic-related struggles and unresolved emotional patterns.</p>
+            <p>Take your first step towards greater emotional balance and lasting well-being!!!</p>
+            <Link className="button" href="/about#founder">Meet The Founders</Link>
+          </div>
+          <div className={styles.founders}>
+            <article><h3>Yash Vardhan Singh</h3><p>Elevating Mental Well-Being Holistically</p></article>
+            <article><h3>Agam Kakkar</h3><p>Empowering Minds Through Mental Rewiring</p></article>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className={styles.tint}>
+        <div className={styles.impact}>
+          <div className={styles.total}>
+            <h2>
+              <strong>2500<span>+</span></strong>{" "}
+              Lives <em>(&amp; counting)</em>
+            </h2>
+            <p>positively impacted through holistic mental wellness</p>
+          </div>
+          <div className={styles.pillars}>
+            {pillars.map(([title, text], i) => (
+              <article key={title}>
+                <span><Icon name={i === 0 ? "heart" : i === 1 ? "steps" : "chat"} /></span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <MediaStrip />
+      <section><div>
+        <h2>We have helped….</h2>
+        <div className={styles.three}>
+          {impact.map(([count, text]) => (
+            <article className={styles.paper} key={count}>
+              <h3><span className={styles.count}>{count}</span> people</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+        <a href={audit} className="button">Reclaim Your Mental Wellness</a>
+      </div></section>
+
+      <section className={styles.white}>
+        <div className={styles.split}>
+          <div>
+            <h2>Your Mental Health MATTERS</h2>
+            <p className={styles.lead}>Overthinking, anxiety and emotional struggles can make everyday life overwhelming. Unalone helps you understand your emotions, find balance and move towards better mental well-being.</p>
+            <p>You deserve to understand your emotions, break free from recurring patterns and build the inner resilience to face life&apos;s challenges with greater confidence, clarity and balance.</p>
+          </div>
+          <div className={styles.strength}>
+            <small><span aria-hidden="true">⭐</span>DISCOVER YOUR INNER STRENGTH</small>
+            <h3>What if you could experience…</h3>
+            <ul>
+              <li>Greater emotional balance, freedom from constant overthinking, and a deeper understanding of yourself</li>
+              <li>Building healthier relationships and developing inner resilience</li>
+              <li>Everyday life with greater clarity and confidence.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <ImageCarousel />
+      <section className={styles.tint}><div>
+        <h2>Lasting Change?....Absolutely.</h2>
+        <p className={styles.summary}>We believe meaningful mental well-being begins with understanding the root of your struggles. Our personalized approach combines mental rewiring, emotional reconditioning and nervous system-focused practices. This journey has already benefited over 2,500 people.</p>
+        <a className="button" href={audit}>Take the First Step</a>
+      </div></section>
+      <WellnessFaq />
+    </>
   );
 }
+
+
