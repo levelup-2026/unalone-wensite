@@ -280,7 +280,17 @@ button, input, textarea, select { font: inherit; }
 
 .footer { background: #151e28; color: white; padding: 54px 0; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; }
-.footer-grid p { color: #aab6c1; }
+.footer .footer-grid p { color: #aab6c1; max-width: 48ch; padding-right: 20px; }
+.footer-social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.footer-social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.footer-grid .footer-social a:is(:hover, :focus-visible) { color: white; background: #ffffff14; }
 .footer-grid > div:not(:first-child) { display: grid; gap: 12px; }
 .footer-grid strong { color: white; }
 .footer-grid a:not(.brand) { color: #aab6c1; font-size: 14px; }

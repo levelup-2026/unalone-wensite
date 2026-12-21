@@ -1,30 +1,34 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
-
+import { submitEnquiry } from "@/app/contact/actions";
 import styles from "@/app/home.module.css";
 
-type Props = { topics: string[] };
+export function Enquiry() {
+  const [pending, setPending] = useState(false);
+  const [message, setMessage] = useState("");
 
-export function Enquiry({topics}: Props) {
-  const [preview, setPreview] = useState(false);
-  return <form className={styles.paper} onSubmit={event => {
-    event.preventDefault();
-    setPreview(true);
-  }} onChange={()=>setPreview(false)}>
-    <h3>How can we reach you?</h3>
-    <aside>Form preview only. Details won’t be sent.</aside>
-    <div className={styles.fields}>
-      <label>Full name<input required autoComplete="name" placeholder="Your full name"/></label>
-      <label>Phone number<input required autoComplete="tel" type="tel" placeholder="+91  Mobile number"/></label>
-      <label>Email address<input required type="email" autoComplete="email" placeholder="you@example.com"/></label>
-      <label>Preferred contact time<select required defaultValue=""><option value="">Choose a time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
-    </div>
-    <label>Main concern<select id="concern" required defaultValue=""><option value="">Select a concern</option>{[...topics,"I’m not sure yet","Other"].map(topic=><option key={topic}>{topic}</option>)}</select></label>
-    <label>Message (optional)<textarea rows={4} placeholder="What would you like us to know?"/></label>
-    <label><input required type="checkbox"/> I agree to be contacted privately regarding my enquiry.</label>
-    <button className="button" type="submit">Request a private consultation</button>
-    {preview && <p role="status">Preview complete. No information was sent.</p>}
-  </form>;
+  return (
+    <form method="post" className={styles.paper} onChange={() => setMessage("")} onSubmit={async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      setPending(true);
+      setMessage("");
+      try {
+        const error = await submitEnquiry(new FormData(form));
+        if (!error) form.reset();
+        setMessage(error ?? "Thank you. Your enquiry has been received.");
+      } catch {
+        setMessage("We couldn’t confirm your submission. Please try again later.");
+      } finally {
+        setPending(false);
+      }
+    }}>
+      <label>Name<input name="name" autoComplete="name" maxLength={100} placeholder="Your name" /></label>
+      <label>Phone *<input name="phone" type="tel" autoComplete="tel" required maxLength={24} placeholder="+91  Mobile number" /></label>
+      <label>Email *<input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" /></label>
+      <button className="button" type="submit" disabled={pending}>{pending ? "Submitting…" : "Submit"}</button>
+      <p role="status">{message}</p>
+    </form>
+  );
 }
-

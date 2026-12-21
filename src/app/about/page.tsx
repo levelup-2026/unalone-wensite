@@ -1,5 +1,9 @@
 ﻿import Link from "next/link";
 import styles from "@/app/home.module.css";
+import Image from "next/image";
+import founderPhoto from "../../../public/unalone-funnel/04-hero.jpg";
+import { MediaStrip } from "@/components/sections/media-strip";
+import about from "./about.module.css";
 import { Icon } from "@/components/ui/icon";
 
 export const metadata = { title: "About Us | Unalone" };
@@ -13,12 +17,42 @@ function Portrait() {
 export default function AboutPage() {
   return (
     <>
-      <section id="about"><div><small>About Unalone</small><h1>Private support. A more open conversation.</h1>
-        <p>Our aim is to make mental wellness support easier to find and easier to talk about.</p>
+      <section id="about"><div>
+        <small>About Unalone</small>
+        <h1>Redefining the Way We Approach Mental Well-Being</h1>
+        <div className={about.story}>
+          <p>Unalone was founded by Yash Vardhan Singh and Agam Kakkar with a mission to make holistic mental wellness more accessible and help individuals understand the deeper patterns behind their emotional struggles. Our personalised and structured approach combines mental rewiring, emotional reconditioning and nervous system-focused practices to support meaningful change.</p>
+          <p>We believe mental well-being goes beyond temporary coping strategies. It begins with self-understanding, consistency and the right guidance. Through our Mental Rewiring Blueprint™, we aim to help people build emotional resilience, healthier connections and a more balanced relationship with themselves.</p>
+        </div>
+        <div className={about.values}>
+          <article>
+            <h2>Your Privacy, Our Priority</h2>
+            <p>Your personal experiences and conversations are handled with care and confidentiality.</p>
+          </article>
+          <article>
+            <h2>Growth Through Guidance</h2>
+            <p>Receive personalised guidance and continued support throughout your mental wellness journey.</p>
+          </article>
+        </div>
+      </div></section>
+      <section className={styles.tint}><div className={about.media}>
+        <h2>Media Highlights</h2>
+        <p>Recognised for advancing a holistic approach to mental well-being.</p>
+        <div className={about.scroll} tabIndex={0} role="region" aria-label="Media logos">
+          <MediaStrip />
+        </div>
+        <p>Featured across prominent media platforms for our approach to mental wellness.</p>
+      </div></section>
+      <section><div>
         <h3>Meet the team</h3><div className={styles.team}>{["Wellness coach","Lifestyle coach","Care coordinator","Client support"].map(role=><article key={role}><Portrait/><h3>{role}</h3></article>)}</div>
       </div></section>
       <section id="founder"><div className={styles.profile}>
-        <Portrait/>
+        <Image
+          src={founderPhoto}
+          alt="Founder seated behind a laptop beside a garden window"
+          className={about.founderPhoto}
+          sizes="(max-width: 768px) 85vw, 290px"
+        />
         <div><small>Founders · Unalone</small><h2>Yash Vardhan Singh &amp; Agam Kakkar</h2>
         <p className={styles.lead}>No one should feel they have to face these concerns alone.</p>
         <p>It can take a long time to put a private worry into words. We wanted to make that first conversation easier, even if it starts with “I don’t know how to explain this.”</p></div>
