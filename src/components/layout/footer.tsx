@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/ui/container";
 
@@ -41,7 +41,10 @@ export function Footer() {
           <strong>Company</strong>
           <Link href="/contact">Contact Us</Link>
           <Link href="/faq">FAQ</Link>
-          <Link href="/approach#privacy">Privacy</Link>
+          <Link href="/privacy-policy">Privacy Policy</Link>
+          <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
+          <Link href="/refund-policy">Refund Policy</Link>
+          <Link href="/health-disclaimer">Health Disclaimer</Link>
         </div>
       </Container>
     </footer>
