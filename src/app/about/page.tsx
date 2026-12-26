@@ -11,7 +11,7 @@ export const metadata = { title: "About Us | Unalone" };
 const team = [
   { role: "Wellness coach", photo: "wellness", position: "35% 24%" },
   { role: "Lifestyle coach", photo: "lifestyle", position: "50% 0%" },
-  { role: "Care coordinator", photo: "customer-support", position: "50% 50%" },
+  { role: "Care coordinator", photo: "care-coordinator", position: "50% 50%" },
   { role: "Client support", photo: "client-support", position: "50% 0%" },
 ];
 
