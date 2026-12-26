@@ -12,7 +12,10 @@ export async function submitEnquiry(data: FormData) {
     return "Please check your name, phone number and email address.";
   }
 
-  const body = JSON.stringify({ name, phone, email, createdAt: new Date().toISOString() });
+  const contactConsent = data.get("contactConsent") === "yes";
+  if (!contactConsent) return "Please confirm your consent before submitting.";
+
+  const body = JSON.stringify({ name, phone, email, contactConsent, createdAt: new Date().toISOString() });
   const endpoint = process.env.CONTACT_WEBHOOK_URL;
   const failure = "We couldn’t send your enquiry. Please try again later.";
   try {

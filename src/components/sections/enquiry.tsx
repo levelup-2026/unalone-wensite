@@ -27,6 +27,10 @@ export function Enquiry() {
       <label>Name<input name="name" autoComplete="name" maxLength={100} placeholder="Your name" /></label>
       <label>Phone *<input name="phone" type="tel" autoComplete="tel" required maxLength={24} placeholder="+91  Mobile number" /></label>
       <label>Email *<input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" /></label>
+      <label className={styles.consent}>
+        <input type="checkbox" name="contactConsent" value="yes" required />
+        <span>I authorise Unalone &amp; its representatives to contact me with updates and notifications via Email/SMS/WhatsApp/Call. This will override DND/NDNC.</span>
+      </label>
       <button className="button" type="submit" disabled={pending}>{pending ? "Submitting…" : "Submit"}</button>
       <p role="status">{message}</p>
     </form>

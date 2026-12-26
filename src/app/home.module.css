@@ -1,4 +1,4 @@
-﻿.home {font-family:var(--font-geist-sans),Arial,sans-serif;color:var(--navy)}
+.home {font-family:var(--font-geist-sans),Arial,sans-serif;color:var(--navy)}
 .home section {padding:clamp(44px,5.5vw,82px) 0;scroll-margin-top:78px}
 .home section>div,.trust>div {width:min(1120px,100% - 40px);margin:auto}
 .home h1,.home h2,.home h3 {font-weight:600;letter-spacing:-.04em;line-height:1.14;text-wrap:balance}
@@ -50,6 +50,8 @@
 .contact .tint {margin-top:24px}
 .fields {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .contact label {display:block;margin-top:20px;font-size:14px;font-weight:600}
+.contact label.consent {display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;line-height:1.5;font-weight:400;cursor:pointer}
+.consent input {flex:none;width:17px;height:17px;margin-top:2px;accent-color:var(--navy)}
 .contact :is(input:not([type=checkbox]),select,textarea) {display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;margin-top:8px;font-weight:400;background:white}
 .contact button {width:100%;margin-top:24px}
 @media(max-width:900px){
