@@ -8,11 +8,12 @@ import { Icon } from "@/components/ui/icon";
 
 export const metadata = { title: "About Us | Unalone" };
 
-function Portrait() {
-  return <div className={styles.portrait}><svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-    <rect x="3" y="3" width="26" height="26" rx="4"/><circle cx="11" cy="11" r="3"/><path d="M3 24l8-7 5 5 6-8 7 7"/>
-  </svg>Portrait pending</div>;
-}
+const team = [
+  { role: "Wellness coach", photo: "wellness", position: "35% 24%" },
+  { role: "Lifestyle coach", photo: "lifestyle", position: "50% 0%" },
+  { role: "Care coordinator", photo: "customer-support", position: "50% 50%" },
+  { role: "Client support", photo: "client-support", position: "50% 0%" },
+];
 
 export default function AboutPage() {
   return (
@@ -44,7 +45,16 @@ export default function AboutPage() {
         <p>Featured across prominent media platforms for our approach to mental wellness.</p>
       </div></section>
       <section><div>
-        <h3>Meet the team</h3><div className={styles.team}>{["Wellness coach","Lifestyle coach","Care coordinator","Client support"].map(role=><article key={role}><Portrait/><h3>{role}</h3></article>)}</div>
+        <h3>Meet the team</h3>
+        <div className={styles.team}>
+          {team.map(({ role, photo, position }) => (
+            <article key={role}>
+              <Image className={styles.teamPhoto} src={`/team/${photo}.webp`} alt=""
+                width={640} height={800} style={{ objectPosition: position }} />
+              <h3>{role}</h3>
+            </article>
+          ))}
+        </div>
       </div></section>
       <section id="founder"><div className={styles.profile}>
         <Image
@@ -58,7 +68,7 @@ export default function AboutPage() {
         <p>It can take a long time to put a private worry into words. We wanted to make that first conversation easier, even if it starts with “I don’t know how to explain this.”</p></div>
       </div></section>
       <section id="guide" className={styles.tint}><div><small>Your guide</small><h2>Expert guidance. Human support.</h2>
-        <div className={styles.guide}><Portrait/><div><h3>Your wellness coach</h3>
+        <div className={styles.guide}><Image className={styles.portrait} src="/team/wellness.webp" width={800} height={727} alt="Wellness coach" /><div><h3>Your wellness coach</h3>
         <p>Bring a question or a goal. Your coach will help you choose something manageable to try between conversations.</p>
         {["Private one-to-one support","Personalised guidance","Progress check-ins"].map(t=><strong key={t}><Icon name="check" size={18}/>{t}</strong>)}
         <Link className="button" href="/contact">Ask about coaching</Link></div></div>

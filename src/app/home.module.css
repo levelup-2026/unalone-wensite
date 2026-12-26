@@ -30,9 +30,10 @@
 .three b {display:inline-block;padding:7px 11px;font-size:13px;border-radius:6px}
 .profile,.paper,.feature,.contact .tint {padding:clamp(22px,2.5vw,36px);border-radius:14px}
 .profile,.guide {grid-template-columns:1fr 2.6fr;gap:5%;align-items:center}
-.portrait {background:var(--cream);color:var(--muted);display:grid;justify-items:center;align-content:center;gap:10px;aspect-ratio:1.1;border:1px dashed var(--line);border-radius:10px;font-size:13px}
+.portrait,.teamPhoto {display:block;width:100%;height:auto;object-fit:cover;border-radius:10px}
+.portrait {aspect-ratio:1.1;object-position:35% 24%}
 .team {grid-template-columns:repeat(4,1fr)}
-.team .portrait {background:white;aspect-ratio:1.55}
+.teamPhoto {aspect-ratio:4/5}
 .team h3 {font-size:18px}
 .paper aside {margin:0}
 .three aside {float:right}
