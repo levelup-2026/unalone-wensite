@@ -76,7 +76,7 @@ export default function Page() {
       <h2>14. Contact Information</h2>
       <p>For questions regarding these Terms and Conditions, please contact:</p>
       <p>Company Name: Unalone</p>
-      <p>Email: yvs@trainedbyyvs.com</p>
+      <p>Email: agam@unalonehealth.com</p>
     </Policy>
   );
 }

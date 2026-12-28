@@ -63,8 +63,7 @@ export default function AboutPage() {
           className={about.founderPhoto}
           sizes="(max-width: 768px) 85vw, 290px"
         />
-        <div><small>Founders · Unalone</small><h2>Agam Kakkar</h2><p>Founder</p>
-          <h2>Chetan Arora</h2><p>Co-Founder</p>
+        <div><small>Founders · Unalone</small><h2>Chetan Arora &amp; Agam Kakkar</h2>
         <p className={styles.lead}>No one should feel they have to face these concerns alone.</p>
         <p>It can take a long time to put a private worry into words. We wanted to make that first conversation easier, even if it starts with “I don’t know how to explain this.”</p></div>
       </div></section>

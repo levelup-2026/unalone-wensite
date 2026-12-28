@@ -95,7 +95,7 @@ export default function Page() {
       <h2>12. Contact Information</h2>
       <p>If you have any questions, concerns, or requests regarding this Privacy Policy, please contact us.</p>
       <p>Company Name: Unalone</p>
-      <p>Email: yvs@trainedbyyvs.com</p>
+      <p>Email: agam@unalonehealth.com</p>
     </Policy>
   );
 }

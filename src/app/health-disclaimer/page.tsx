@@ -72,7 +72,7 @@ export default function HealthDisclaimerPage() {
       <p>
         <strong>Company Name:</strong> Unalone<br />
         <strong>Email:</strong>{" "}
-        <a className="underline" href="mailto:yvs@trainedbyyvs.com">yvs@trainedbyyvs.com</a>
+        <a className="underline" href="mailto:agam@unalonehealth.com">agam@unalonehealth.com</a>
       </p>
     </Policy>
   );
