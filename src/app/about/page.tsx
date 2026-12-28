@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "@/app/home.module.css";
 import Image from "next/image";
+import secondFounderPhoto from "../../../public/founder-2.jpeg";
 import founderPhoto from "../../../public/unalone-funnel/04-hero.jpg";
 import { MediaStrip } from "@/components/sections/media-strip";
 import about from "./about.module.css";
@@ -9,10 +10,10 @@ import { Icon } from "@/components/ui/icon";
 export const metadata = { title: "About Us | Unalone" };
 
 const team = [
-  { role: "Wellness coach", photo: "wellness", position: "35% 24%" },
-  { role: "Lifestyle coach", photo: "lifestyle", position: "50% 0%" },
-  { role: "Care coordinator", photo: "care-coordinator", position: "50% 50%" },
-  { role: "Client support", photo: "client-support", position: "50% 0%" },
+  { role: "Wellness coach", photo: "/team/wellness.webp", position: "35% 24%" },
+  { role: "Lifestyle coach", photo: "/Lifestyle%20coach.PNG", position: "50% 0%" },
+  { role: "Care coordinator", photo: "/team/care-coordinator.webp", position: "50% 50%" },
+  { role: "Client support", photo: "/team/client-support.webp", position: "50% 0%" },
 ];
 
 export default function AboutPage() {
@@ -49,20 +50,28 @@ export default function AboutPage() {
         <div className={styles.team}>
           {team.map(({ role, photo, position }) => (
             <article key={role}>
-              <Image className={styles.teamPhoto} src={`/team/${photo}.webp`} alt=""
+              <Image className={styles.teamPhoto} src={photo} alt=""
                 width={640} height={800} style={{ objectPosition: position }} />
               <h3>{role}</h3>
             </article>
           ))}
         </div>
       </div></section>
-      <section id="founder"><div className={styles.profile}>
-        <Image
-          src={founderPhoto}
-          alt="Founder seated behind a laptop beside a garden window"
-          className={about.founderPhoto}
-          sizes="(max-width: 768px) 85vw, 290px"
-        />
+      <section id="founder"><div className={`${styles.profile} ${about.founderCard}`}>
+        <div className={about.portraits}>
+          <Image
+            src={founderPhoto}
+            alt="Founder seated behind a laptop beside a garden window"
+            className={about.founderPhoto}
+            sizes="(max-width: 900px) 43vw, 260px"
+          />
+          <Image
+            src={secondFounderPhoto}
+            alt="Portrait of the other Unalone founder"
+            className={about.founderPhoto}
+            sizes="(max-width: 900px) 43vw, 260px"
+          />
+        </div>
         <div><small>Founders · Unalone</small><h2>Chetan Arora &amp; Agam Kakkar</h2>
         <p className={styles.lead}>No one should feel they have to face these concerns alone.</p>
         <p>It can take a long time to put a private worry into words. We wanted to make that first conversation easier, even if it starts with “I don’t know how to explain this.”</p></div>
