@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import styles from "@/app/home.module.css";
 import Image from "next/image";
 import founderPhoto from "../../../public/unalone-funnel/04-hero.jpg";
@@ -22,7 +22,7 @@ export default function AboutPage() {
         <small>About Unalone</small>
         <h1>Redefining the Way We Approach Mental Well-Being</h1>
         <div className={about.story}>
-          <p>Unalone was founded by Yash Vardhan Singh and Agam Kakkar with a mission to make holistic mental wellness more accessible and help individuals understand the deeper patterns behind their emotional struggles. Our personalised and structured approach combines mental rewiring, emotional reconditioning and nervous system-focused practices to support meaningful change.</p>
+          <p>Unalone was founded by Agam Kakkar and Chetan Arora with a mission to make holistic mental wellness more accessible and help individuals understand the deeper patterns behind their emotional struggles. Our personalised and structured approach combines mental rewiring, emotional reconditioning and nervous system-focused practices to support meaningful change.</p>
           <p>We believe mental well-being goes beyond temporary coping strategies. It begins with self-understanding, consistency and the right guidance. Through our Mental Rewiring Blueprint™, we aim to help people build emotional resilience, healthier connections and a more balanced relationship with themselves.</p>
         </div>
         <div className={about.values}>
@@ -63,7 +63,8 @@ export default function AboutPage() {
           className={about.founderPhoto}
           sizes="(max-width: 768px) 85vw, 290px"
         />
-        <div><small>Founders · Unalone</small><h2>Yash Vardhan Singh &amp; Agam Kakkar</h2>
+        <div><small>Founders · Unalone</small><h2>Agam Kakkar</h2><p>Founder</p>
+          <h2>Chetan Arora</h2><p>Co-Founder</p>
         <p className={styles.lead}>No one should feel they have to face these concerns alone.</p>
         <p>It can take a long time to put a private worry into words. We wanted to make that first conversation easier, even if it starts with “I don’t know how to explain this.”</p></div>
       </div></section>

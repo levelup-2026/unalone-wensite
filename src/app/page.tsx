@@ -1,4 +1,4 @@
-﻿import { MediaStrip } from "@/components/sections/media-strip";
+import { MediaStrip } from "@/components/sections/media-strip";
 import Image from "next/image";
 import Link from "next/link";
 import { ImageCarousel } from "@/components/sections/image-carousel";
@@ -45,8 +45,8 @@ export default function Home() {
             <Link className="button" href="/about#founder">Meet The Founders</Link>
           </div>
           <div className={styles.founders}>
-            <article><h3>Yash Vardhan Singh</h3><p>Elevating Mental Well-Being Holistically</p></article>
-            <article><h3>Agam Kakkar</h3><p>Empowering Minds Through Mental Rewiring</p></article>
+            <article><h3>Agam Kakkar</h3><p>Founder</p></article>
+            <article><h3>Chetan Arora</h3><p>Co-Founder</p></article>
           </div>
         </div>
       </section>
