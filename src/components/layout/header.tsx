@@ -12,7 +12,6 @@ const pages = [
   ["/approach", "Our Approach"],
   ["/stories", "Stories"],
   ["/about", "About Us"],
-  ["/faq", "FAQ"],
   ["/contact", "Contact Us"],
 ];
 
