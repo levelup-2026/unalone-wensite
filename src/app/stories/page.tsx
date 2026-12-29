@@ -9,8 +9,8 @@ export default function StoriesPage() {
   return (
     <>
       <section id="stories"><div>
-        <small>Progress stories</small>
-        <h1>Quiet progress. Meaningful change.</h1>
+        <small>Stories of Change</small>
+        <h1>Real People. Real Transformations.</h1>
         <div className={gallery.images}>
           {[[1179, 410], [1179, 442], [1170, 422], [739, 1600]].map(([width, height], index) => (
             <Image
@@ -23,8 +23,20 @@ export default function StoriesPage() {
             />
           ))}
         </div>
-        <div className={styles.feature}><div><small>A closer look · Example 01</small><h2>Finding the words to start.</h2><p className={styles.lead}>“The hardest part was asking for ten minutes to talk.”</p></div>
-        <Points items={[["Before","Avoiding the subject because it felt awkward."],["First step","Practising one sentence ahead of the conversation."],["Looking back","Making space to hear a partner’s perspective too."]]}/></div>
+        <div className={styles.feature}>
+          <div>
+            <small>A Closer Look · Example 01</small>
+            <h2>Finding the courage to speak up.</h2>
+            <p className={styles.lead}>
+              “The hardest part wasn&apos;t knowing what to say. It was finding the courage to start the conversation.”
+            </p>
+          </div>
+          <Points items={[
+            ["Before", "Avoiding difficult conversations out of fear or hesitation."],
+            ["The First Step", "Learning to express feelings through simple and honest words."],
+            ["Looking Back", "Understanding the value of listening as well as being heard."],
+          ]} />
+        </div>
       </div></section>
     </>
   );

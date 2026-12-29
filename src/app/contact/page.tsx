@@ -1,5 +1,6 @@
 ﻿import styles from "@/app/home.module.css";
 import { Enquiry } from "@/components/sections/enquiry";
+import { Toaster } from "sonner";
 
 export const metadata = { title: "Contact Us | Unalone" };
 
@@ -14,6 +15,22 @@ export default function ContactPage() {
         </div>
         <Enquiry />
       </div></section>
+      <div className={styles.notifications}>
+        <Toaster
+          position="top-right"
+          offset={20}
+          mobileOffset={12}
+          closeButton
+          toastOptions={{
+            unstyled: true,
+            classNames: {
+              toast: styles.notice,
+              icon: styles.noticeIcon,
+              closeButton: styles.dismiss,
+            },
+          }}
+        />
+      </div>
     </>
   );
 }

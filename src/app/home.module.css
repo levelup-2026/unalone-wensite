@@ -55,6 +55,26 @@
 .consent input {flex:none;width:17px;height:17px;margin-top:2px;accent-color:var(--navy)}
 .contact :is(input:not([type=checkbox]),select,textarea) {display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;margin-top:8px;font-weight:400;background:white}
 .contact button {width:100%;margin-top:24px}
+.notifications section {padding:0}
+.notifications .notice {
+  display:flex;align-items:center;gap:12px;width:100%;padding:15px 12px 15px 16px;
+  border-left:4px solid var(--amber);border-radius:14px;
+  background:var(--navy);color:var(--white);
+  box-shadow:0 8px 26px rgb(28 59 94 / 20%);
+  font:600 15px/1.45 var(--font-geist-sans,Arial),sans-serif;
+}
+.notice .noticeIcon,.notice .dismiss {
+  display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;
+}
+.notice .noticeIcon {background:var(--amber);color:var(--navy)}
+.notice[data-type="error"] .noticeIcon {background:var(--cream)}
+.notice .noticeIcon svg {width:20px;height:20px}
+.notice .dismiss {
+  order:1;margin-left:auto;cursor:pointer;color:var(--cream);background:transparent;
+}
+.notice .dismiss:hover,.notice .dismiss:focus-visible {background:rgb(255 255 255 / 15%)}
+.contact .thanks {margin:16px 0 0;padding:14px 18px;border-radius:8px;color:#155540;background:#eaf7ef;line-height:1.5}
+.contact input:user-invalid {outline:2px solid #b64235;outline-offset:2px}
 @media(max-width:900px){
   .home :global(.footer-grid) {grid-template-columns:1fr 1fr}
   .split,.hero .split,.profile,.feature,.guide,.contact,.three {grid-template-columns:1fr;gap:28px}
@@ -73,10 +93,11 @@
 }
 
 .home nav a[aria-current="page"] {text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:7px}
-.home nav :global(.mobile-contact) {display:none}
 .home .contact h1 {font-size:clamp(34px,3.4vw,48px)}
-@media(max-width:900px){
-  .home nav :global(.mobile-contact) {display:block}
+@media(min-width:901px) and (max-width:1120px){
+  .home :global(.header-inner) {grid-template-columns:130px 1fr auto;gap:12px}
+  .home :global(.nav) {gap:14px}
+  .home :global(.nav) a {font-size:14px;white-space:nowrap}
 }
 
 .home .hero h1 {font-size:clamp(36px,3.6vw,52px);margin-top:0}

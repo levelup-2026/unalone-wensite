@@ -13,6 +13,7 @@ const pages = [
   ["/stories", "Stories"],
   ["/about", "About Us"],
   ["/faq", "FAQ"],
+  ["/contact", "Contact Us"],
 ];
 
 export function Header() {
@@ -34,7 +35,6 @@ export function Header() {
               {title}
             </Link>
           ))}
-          <Link className="mobile-contact" href="/contact" onClick={() => setOpen(false)}>Contact Us</Link>
         </nav>
         <Link className="button header-cta" href="https://unalonehealth.com/call" onClick={() => setOpen(false)}>Book a Mind Audit</Link>
       </Container>
