@@ -11,12 +11,14 @@ const pages = [
   ["/", "Home"],
   ["/approach", "Our Approach"],
   ["/stories", "Stories"],
+  ["/blogs", "Blogs"],
   ["/about", "About Us"],
   ["/contact", "Contact Us"],
 ];
 
 export function Header() {
   const path = usePathname();
+  const activePath = path.startsWith("/blogs/") ? "/blogs" : path;
   const [open, setOpen] = useState(false);
 
   return (
@@ -30,7 +32,7 @@ export function Header() {
         </button>
         <nav className={open ? "nav nav-open" : "nav"} aria-label="Main navigation">
           {pages.map(([href, title]) => (
-            <Link key={href} href={href} aria-current={path === href ? "page" : undefined} onClick={() => setOpen(false)}>
+            <Link key={href} href={href} aria-current={activePath === href ? "page" : undefined} onClick={() => setOpen(false)}>
               {title}
             </Link>
           ))}

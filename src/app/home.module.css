@@ -2,7 +2,11 @@
 .home section {padding:clamp(44px,5.5vw,82px) 0;scroll-margin-top:78px}
 .home section>div,.trust>div {width:min(1120px,100% - 40px);margin:auto}
 .home h1,.home h2,.home h3 {font-weight:600;letter-spacing:-.04em;line-height:1.14;text-wrap:balance}
-.home h1 {font-size:clamp(38px,4.2vw,60px);margin:24px 0}
+.home main > :is(section,article):first-of-type:not(.hero) {padding-top:clamp(18px,2vw,28px)}
+.home main > article > p:first-child {margin-top:0}
+.home h1 {font-size:clamp(28px,3vw,40px);line-height:1.18;margin:14px 0}
+.home :is(.contact,.questions) h1 {margin-top:0}
+.home .hero h1 {font-size:clamp(36px,3.6vw,52px);line-height:1.14;margin:0 0 24px}
 .home h2 {font-size:clamp(30px,2.7vw,40px);margin:20px 0}
 .home h3 {font-size:21px;margin:22px 0 12px;letter-spacing:-.025em;line-height:1.35}
 .home p {line-height:1.55;color:var(--muted);margin-top:12px}
@@ -93,21 +97,19 @@
 }
 
 .home nav a[aria-current="page"] {text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:7px}
-.home .contact h1 {font-size:clamp(34px,3.4vw,48px)}
 @media(min-width:901px) and (max-width:1120px){
   .home :global(.header-inner) {grid-template-columns:130px 1fr auto;gap:12px}
   .home :global(.nav) {gap:14px}
   .home :global(.nav) a {font-size:14px;white-space:nowrap}
 }
 
-.home .hero h1 {font-size:clamp(36px,3.6vw,52px);margin-top:0}
 .home .actions a {text-align:center;padding:12px 16px}
 .founders {border-left:3px solid var(--amber);padding-left:clamp(20px,4vw,54px)}
 .founders article+article {border-top:1px solid var(--line);margin-top:24px;padding-top:24px}
 .founders h3 {font-size:26px;margin:8px 0}
 .questions {display:grid}
 .questions {grid-template-columns:2fr 3fr;gap:7%}
-.questions :is(h1,h2) {margin-top:0;font-size:clamp(30px,3vw,42px)}
+.questions h2 {margin-top:0;font-size:clamp(30px,3vw,42px)}
 .questions summary {display:flex;justify-content:space-between;gap:16px}
 .impact {
   display: grid;
