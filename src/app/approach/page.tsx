@@ -8,7 +8,7 @@ export const metadata = { title: "Our Approach | Unalone" };
 export default function ApproachPage() {
   return (
     <>
-      <section>
+      <section className={styles.approach}>
         <div>
           <small>Our Approach — The Unalone Method</small>
           <h1>The Mental Rewiring Blueprint™: A Personalised Approach to Better Mental Well-Being</h1>
@@ -16,7 +16,7 @@ export default function ApproachPage() {
           <Link href="/about">Meet your support team ↗</Link>
         </div>
       </section>
-      <section className={styles.white}>
+      <section className={`${styles.white} ${styles.approach}`}>
         <div className={styles.split}>
           <div>
             <small>The Methodology</small>
@@ -32,7 +32,7 @@ export default function ApproachPage() {
           ]}/>
         </div>
       </section>
-      <section>
+      <section className={styles.approach}>
         <div className={styles.split}>
           <div>
             <small>Our Vision</small>
@@ -45,7 +45,7 @@ export default function ApproachPage() {
           </div>
         </div>
       </section>
-      <section className={styles.white} id="privacy"><div className={styles.split}>
+      <section className={`${styles.white} ${styles.approach}`} id="privacy"><div className={styles.split}>
         <div><Icon name="shield" size={30}/><h2>Personal means private.</h2><p>You decide how to begin and what to share.</p></div>
         <Points items={[
           ["A one-to-one conversation","Start with a question you haven’t felt comfortable asking before."],
